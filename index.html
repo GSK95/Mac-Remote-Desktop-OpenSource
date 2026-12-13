@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MacRDP — Remote Desktop za Mac</title>
+<meta name="title-sr" content="MacRDP — Remote Desktop za Mac">
+<meta name="title-en" content="MacRDP — Remote Desktop for Mac">
+<meta name="description" content="MacRDP je jednostavan i brz Remote Desktop klijent za macOS. Apple Silicon i Intel, macOS 10.15 Catalina i noviji.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="28" height="28">MacRDP</a>
+    <nav>
+      <a href="#mogucnosti" data-sr="Mogućnosti" data-en="Features">Mogućnosti</a>
+      <a href="#pocetak" data-sr="Početak" data-en="Get started">Početak</a>
+      <a href="#pitanja" data-sr="Pitanja" data-en="FAQ">Pitanja</a>
+      <button class="lang" type="button" aria-label="Jezik / Language">EN</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero wrap">
+  <div class="hero-text">
+    <p class="eyebrow" data-sr="Remote Desktop za macOS" data-en="Remote Desktop for macOS">Remote Desktop za macOS</p>
+    <h1 data-sr="Tvoj Windows računar,<br>na tvom Mac-u." data-en="Your Windows PC,<br>on your Mac.">Tvoj Windows računar,<br>na tvom Mac-u.</h1>
+    <p class="lead" data-sr="Brza i stabilna RDP veza, bez podešavanja i dodatnih instalacija. Sve što ti treba, ništa što ti ne treba." data-en="A fast, stable RDP connection with nothing extra to set up or install. Everything you need, nothing you don't.">Brza i stabilna RDP veza, bez podešavanja i dodatnih instalacija. Sve što ti treba, ništa što ti ne treba.</p>
+    <div class="cta">
+      <a class="btn" href="https://github.com/GSK95/Mac-Remote-Desktop-OpenSource/releases/latest/download/MacRDP.dmg"><span data-sr="Preuzmi za Mac" data-en="Download for Mac">Preuzmi za Mac</span></a>
+      <a class="link" href="uputstvo.html" data-sr="Uputstvo →" data-en="Instructions →">Uputstvo →</a>
+    </div>
+    <p class="meta"><span data-version>1.1.3</span> · macOS 10.15+ · Apple Silicon &amp; Intel</p>
+  </div>
+
+  <!-- Prikaz aplikacije (flat) -->
+  <div class="window" aria-hidden="true">
+    <div class="win-bar"><i></i><i></i><i></i><span>MacRDP</span></div>
+    <div class="win-body">
+      <aside class="win-side">
+        <p class="side-h" data-sr="Konekcije" data-en="Connections">Konekcije</p>
+        <div class="row active"><b class="dot on"></b><div><strong>Kancelarija</strong><small>office.firma.rs</small></div></div>
+        <div class="row"><b class="dot"></b><div><strong>Server 01</strong><small>10.0.0.21</small></div></div>
+        <div class="row"><b class="dot"></b><div><strong>Kućni PC</strong><small>192.168.1.20</small></div></div>
+        <div class="row"><b class="dot"></b><div><strong>Gateway</strong><small>rdg.firma.rs</small></div></div>
+      </aside>
+      <div class="win-main">
+        <div class="screen">
+          <div class="task"><span></span><span></span><span></span><span></span></div>
+        </div>
+        <div class="win-info">
+          <div><small data-sr="Rezolucija" data-en="Resolution">Rezolucija</small><strong>2560 × 1600</strong></div>
+          <div><small data-sr="Veza" data-en="Connection">Veza</small><strong>TLS · NLA</strong></div>
+          <div><small data-sr="Status" data-en="Status">Status</small><strong class="ok" data-sr="Povezano" data-en="Connected">Povezano</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="mogucnosti" class="section wrap">
+  <h2 data-sr="Mogućnosti" data-en="Features">Mogućnosti</h2>
+  <div class="features">
+    <div class="f">
+      <h3 data-sr="Oštra slika" data-en="Sharp picture">Oštra slika</h3>
+      <p data-sr="Retina i HiDPI, dinamička rezolucija, pun ekran ili prozor i više monitora." data-en="Retina and HiDPI, dynamic resolution, full screen or window, multiple monitors.">Retina i HiDPI, dinamička rezolucija, pun ekran ili prozor i više monitora.</p>
+    </div>
+    <div class="f">
+      <h3 data-sr="Tvoji fajlovi i uređaji" data-en="Your files and devices">Tvoji fajlovi i uređaji</h3>
+      <p data-sr="Clipboard u oba smera, zvuk i mikrofon, štampači, lokalni folderi i mrežni diskovi." data-en="Two-way clipboard, sound and microphone, printers, local folders and network drives.">Clipboard u oba smera, zvuk i mikrofon, štampači, lokalni folderi i mrežni diskovi.</p>
+    </div>
+    <div class="f">
+      <h3 data-sr="Stabilna veza" data-en="Stable connection">Stabilna veza</h3>
+      <p data-sr="Automatsko ponovno povezivanje i režim za spore mreže — hotel, hotspot, voz." data-en="Automatic reconnect and a mode for slow networks — hotel, hotspot, train.">Automatsko ponovno povezivanje i režim za spore mreže — hotel, hotspot, voz.</p>
+    </div>
+    <div class="f">
+      <h3 data-sr="Bezbedno" data-en="Secure">Bezbedno</h3>
+      <p data-sr="NLA i TLS, RD Gateway, provera sertifikata. Lozinke ostaju u macOS Keychain-u." data-en="NLA and TLS, RD Gateway, certificate checks. Passwords stay in the macOS Keychain.">NLA i TLS, RD Gateway, provera sertifikata. Lozinke ostaju u macOS Keychain-u.</p>
+    </div>
+    <div class="f">
+      <h3 data-sr="Iz trake menija" data-en="From the menu bar">Iz trake menija</h3>
+      <p data-sr="Poveži se jednim klikom iz trake menija i prati aktivne sesije." data-en="Connect with one click from the menu bar and keep an eye on active sessions.">Poveži se jednim klikom iz trake menija i prati aktivne sesije.</p>
+    </div>
+    <div class="f">
+      <h3 data-sr="Uvek ažurno" data-en="Always up to date">Uvek ažurno</h3>
+      <p data-sr="Nove verzije stižu same, digitalno potpisane. Ugrađena provera i popravka aplikacije." data-en="New versions arrive on their own, digitally signed. Built-in check and repair.">Nove verzije stižu same, digitalno potpisane. Ugrađena provera i popravka aplikacije.</p>
+    </div>
+  </div>
+</section>
+
+<section id="pocetak" class="section wrap">
+  <h2 data-sr="Početak za minut" data-en="Up and running in a minute">Početak za minut</h2>
+  <ol class="steps">
+    <li><span>1</span><div><h3 data-sr="Preuzmi" data-en="Download">Preuzmi</h3><p data-sr="Otvori MacRDP.dmg i prevuci MacRDP u Applications." data-en="Open MacRDP.dmg and drag MacRDP to Applications.">Otvori MacRDP.dmg i prevuci MacRDP u Applications.</p></div></li>
+    <li><span>2</span><div><h3 data-sr="Dodaj računar" data-en="Add a PC">Dodaj računar</h3><p data-sr="Upiši adresu, korisničko ime i lozinku — ili uvezi postojeći .rdp fajl." data-en="Enter the address, user name and password — or import an existing .rdp file.">Upiši adresu, korisničko ime i lozinku — ili uvezi postojeći .rdp fajl.</p></div></li>
+    <li><span>3</span><div><h3 data-sr="Poveži se" data-en="Connect">Poveži se</h3><p data-sr="Dupli klik i radiš. FreeRDP je već ugrađen, ništa dodatno ne treba." data-en="Double-click and you're in. FreeRDP is built in, nothing else needed.">Dupli klik i radiš. FreeRDP je već ugrađen, ništa dodatno ne treba.</p></div></li>
+  </ol>
+</section>
+
+<section class="section wrap">
+  <h2 data-sr="Zahtevi" data-en="Requirements">Zahtevi</h2>
+  <dl class="specs">
+    <div><dt>macOS</dt><dd data-sr="10.15 Catalina i noviji" data-en="10.15 Catalina or later">10.15 Catalina i noviji</dd></div>
+    <div><dt data-sr="Procesor" data-en="Processor">Procesor</dt><dd data-sr="Apple Silicon (M1 i noviji) · Intel" data-en="Apple Silicon (M1 or later) · Intel">Apple Silicon (M1 i noviji) · Intel</dd></div>
+    <div><dt data-sr="Server" data-en="Server">Server</dt><dd data-sr="Windows sa uključenim Remote Desktop-om, Windows Server, RD Gateway" data-en="Windows with Remote Desktop enabled, Windows Server, RD Gateway">Windows sa uključenim Remote Desktop-om, Windows Server, RD Gateway</dd></div>
+    <div><dt data-sr="Veličina" data-en="Size">Veličina</dt><dd data-size>18 MB</dd></div>
+  </dl>
+</section>
+
+<section id="pitanja" class="section wrap">
+  <h2 data-sr="Česta pitanja" data-en="FAQ">Česta pitanja</h2>
+  <div class="faq">
+    <details>
+      <summary data-sr="macOS kaže da je aplikacija od neidentifikovanog programera." data-en="macOS says the app is from an unidentified developer.">macOS kaže da je aplikacija od neidentifikovanog programera.</summary>
+      <p data-sr="Prvi put otvori desnim klikom na MacRDP → Open → Open. Posle se otvara normalno." data-en="The first time, right-click MacRDP → Open → Open. After that it opens normally.">Prvi put otvori desnim klikom na MacRDP → Open → Open. Posle se otvara normalno.</p>
+    </details>
+    <details>
+      <summary data-sr="Gde se čuvaju moje lozinke?" data-en="Where are my passwords stored?">Gde se čuvaju moje lozinke?</summary>
+      <p data-sr="Samo na tvom Mac-u, u macOS Keychain-u. MacRDP ih nikome ne šalje." data-en="Only on your Mac, in the macOS Keychain. MacRDP never sends them anywhere.">Samo na tvom Mac-u, u macOS Keychain-u. MacRDP ih nikome ne šalje.</p>
+    </details>
+    <details>
+      <summary data-sr="Kako dobijam nove verzije?" data-en="How do I get new versions?">Kako dobijam nove verzije?</summary>
+      <p data-sr="MacRDP sam proverava ažuriranja i nudi instalaciju jednim klikom. Instalira samo pakete sa ispravnim digitalnim potpisom." data-en="MacRDP checks for updates itself and installs them with one click — only packages with a valid digital signature.">MacRDP sam proverava ažuriranja i nudi instalaciju jednim klikom. Instalira samo pakete sa ispravnim digitalnim potpisom.</p>
+    </details>
+    <details>
+      <summary data-sr="Ne mogu da se povežem." data-en="I can't connect.">Ne mogu da se povežem.</summary>
+      <p data-sr="Proveri adresu i port (3389), da li je Remote Desktop uključen na Windows-u i da li ga firewall propušta. Tačan razlog piše u logu sesije." data-en="Check the address and port (3389), that Remote Desktop is enabled on Windows and allowed by the firewall. The session log shows the exact reason.">Proveri adresu i port (3389), da li je Remote Desktop uključen na Windows-u i da li ga firewall propušta. Tačan razlog piše u logu sesije.</p>
+    </details>
+  </div>
+</section>
+
+<section class="section wrap final">
+  <img src="assets/icon.png" alt="" width="72" height="72">
+  <h2 data-sr="Spreman za rad?" data-en="Ready to go?">Spreman za rad?</h2>
+  <a class="btn" href="https://github.com/GSK95/Mac-Remote-Desktop-OpenSource/releases/latest/download/MacRDP.dmg"><span data-sr="Preuzmi MacRDP" data-en="Download MacRDP">Preuzmi MacRDP</span></a>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>© <span data-year>2026</span> MacRDP</span>
+    <nav>
+      <a href="uputstvo.html" data-sr="Uputstvo" data-en="Instructions">Uputstvo</a>
+      <a href="docs/licence.pdf" data-sr="Licence" data-en="Licenses">Licence</a>
+    </nav>
+  </div>
+  <p class="wrap tm" data-sr="Microsoft, Windows i Remote Desktop su žigovi kompanije Microsoft. MacRDP nije povezan sa Microsoft-om." data-en="Microsoft, Windows and Remote Desktop are trademarks of Microsoft. MacRDP is not affiliated with Microsoft.">Microsoft, Windows i Remote Desktop su žigovi kompanije Microsoft. MacRDP nije povezan sa Microsoft-om.</p>
+</footer>
+
+<script src="lang.js"></script>
+</body>
+</html>

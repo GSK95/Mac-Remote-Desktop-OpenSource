@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uputstvo — MacRDP</title>
+<meta name="title-sr" content="Uputstvo — MacRDP">
+<meta name="title-en" content="Instructions — MacRDP">
+<meta name="description" content="Uputstvo za MacRDP: instalacija, povezivanje, podešavanja i rešavanje problema.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="28" height="28">MacRDP</a>
+    <nav>
+      <a href="index.html" data-sr="Početna" data-en="Home">Početna</a>
+      <a href="index.html#pitanja" data-sr="Pitanja" data-en="FAQ">Pitanja</a>
+      <button class="lang" type="button" aria-label="Jezik / Language">EN</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap doc">
+
+  <header class="doc-head">
+    <p class="eyebrow" data-sr="Uputstvo" data-en="Instructions">Uputstvo</p>
+    <h1 data-sr="Kako se koristi MacRDP" data-en="How to use MacRDP">Kako se koristi MacRDP</h1>
+    <p class="lead" data-sr="Od instalacije do prve veze za par minuta, i sve što treba da znaš posle toga." data-en="From install to your first connection in a few minutes, and everything you need to know after that.">Od instalacije do prve veze za par minuta, i sve što treba da znaš posle toga.</p>
+  </header>
+
+  <div class="doc-grid">
+    <aside class="toc">
+      <p class="side-h" data-sr="Sadržaj" data-en="Contents">Sadržaj</p>
+      <a href="#instalacija" data-sr="Instalacija" data-en="Installation">Instalacija</a>
+      <a href="#prvo" data-sr="Prvo pokretanje" data-en="First launch">Prvo pokretanje</a>
+      <a href="#konekcija" data-sr="Nova konekcija" data-en="New connection">Nova konekcija</a>
+      <a href="#sesija" data-sr="Tokom sesije" data-en="During a session">Tokom sesije</a>
+      <a href="#podesavanja" data-sr="Podešavanja" data-en="Settings">Podešavanja</a>
+      <a href="#hosting" data-sr="Pristup preko interneta" data-en="Remote access over the internet">Pristup preko interneta</a>
+      <a href="#problemi" data-sr="Rešavanje problema" data-en="Troubleshooting">Rešavanje problema</a>
+      <a href="#deinstalacija" data-sr="Deinstalacija" data-en="Uninstall">Deinstalacija</a>
+      <a class="pdf" href="docs/uputstvo.pdf" download data-sr="Preuzmi PDF" data-en="Download PDF">Preuzmi PDF</a>
+    </aside>
+
+    <article class="prose">
+
+      <!-- ======================= SRPSKI ======================= -->
+      <div data-l="sr">
+        <section id="instalacija">
+          <h2>Instalacija</h2>
+          <ol>
+            <li>Preuzmi <a href="MacRDP.dmg" download>MacRDP.dmg</a> i otvori ga.</li>
+            <li>U prozoru koji se otvori prevuci ikonicu <b>MacRDP</b> na folder <b>Applications</b>.</li>
+            <li>Izbaci disk (⏏ pored „MacRDP“ u Finder-u). DMG fajl posle možeš da obrišeš.</li>
+          </ol>
+          <p class="note">Radi na svakom Mac-u sa macOS 10.15 Catalina ili novijim, i na Apple Silicon i na Intel procesorima. Na macOS 10.15–12 aplikacija koristi klasičan interfejs sa istim mogućnostima. RDP motor (FreeRDP) je ugrađen — ništa dodatno ne treba da instaliraš.</p>
+        </section>
+
+        <section id="prvo">
+          <h2>Prvo pokretanje</h2>
+          <p>Otvori MacRDP iz foldera Applications ili iz Launchpad-a.</p>
+          <p>Ako macOS javi da aplikacija dolazi od neidentifikovanog programera: <b>desni klik</b> na MacRDP → <b>Open</b> → <b>Open</b>. To je potrebno samo prvi put.</p>
+          <p>Kad zatvoriš glavni prozor, MacRDP ostaje u <b>traci menija</b> (gore desno), odakle možeš brzo da se povežeš ili vidiš aktivne sesije.</p>
+        </section>
+
+        <section id="konekcija">
+          <h2>Nova konekcija</h2>
+          <ol>
+            <li>Klikni <b>Dodaj PC</b> ili pritisni <kbd>⌘</kbd><kbd>N</kbd>.</li>
+            <li>Upiši adresu računara — ime (<code>server.firma.rs</code>) ili IP adresu (<code>192.168.1.20</code>). Ako server ne koristi port 3389, dodaj ga: <code>server.firma.rs:3390</code>.</li>
+            <li>Upiši korisničko ime (za domen: <code>FIRMA\korisnik</code> ili <code>korisnik@firma.rs</code>) i lozinku. Lozinka se čuva u macOS Keychain-u.</li>
+            <li>Sačuvaj i <b>dupli klik</b> na konekciju za povezivanje.</li>
+          </ol>
+          <h3>Uvoz postojećih .rdp fajlova</h3>
+          <p>Ako već imaš <code>.rdp</code> fajl (npr. od IT službe), uvezi ga sa <kbd>⌘</kbd><kbd>O</kbd> ili ga samo otvori dvoklikom u Finder-u.</p>
+          <h3>RD Gateway</h3>
+          <p>Za firme koje koriste Remote Desktop Gateway, u izmeni konekcije upiši adresu gateway-a i, po potrebi, posebne podatke za prijavu.</p>
+        </section>
+
+        <section id="sesija">
+          <h2>Tokom sesije</h2>
+          <table>
+            <tr><th>Ekran</th><td>Pun ekran ili prozor, Retina/HiDPI, dinamička rezolucija koja prati veličinu prozora, više monitora i skaliranje.</td></tr>
+            <tr><th>Clipboard</th><td>Kopiranje teksta, slika i fajlova radi u oba smera između Mac-a i Windows-a.</td></tr>
+            <tr><th>Zvuk</th><td>Zvuk sa udaljenog računara i mikrofon sa Mac-a.</td></tr>
+            <tr><th>Folderi i diskovi</th><td>Lokalni folderi i mrežni diskovi (SMB, FTP, SFTP, WebDAV) vidljivi su u Windows-u kao <code>\\tsclient\Ime</code>.</td></tr>
+            <tr><th>Štampači</th><td>Štampači sa Mac-a dostupni su u Windows-u.</td></tr>
+            <tr><th>Slaba mreža</th><td>Ako veza pukne, MacRDP se sam ponovo povezuje. Putni režim smanjuje protok za hotel, hotspot ili voz.</td></tr>
+          </table>
+        </section>
+
+        <section id="podesavanja">
+          <h2>Podešavanja</h2>
+          <p>Otvori ih iz menija <b>MacRDP → Settings</b> ili sa <kbd>⌘</kbd><kbd>,</kbd>.</p>
+          <h3>Izgled i jezik</h3>
+          <p>Glossy ili klasična tema, svetli, tamni ili sistemski režim, izbor boje (uključujući sopstvenu) i jezik — srpski ili engleski.</p>
+          <h3>Ažuriranja</h3>
+          <p>MacRDP sam proverava da li postoji nova verzija i nudi instalaciju jednim klikom. Instalira samo pakete sa ispravnim digitalnim potpisom. Ručna provera: <b>MacRDP → Proveri ažuriranja…</b></p>
+          <h3>Održavanje</h3>
+          <p>Provera integriteta pronalazi oštećena podešavanja ili fajlove i popravlja ih jednim klikom. Tu su i rezervne kopije podataka i vraćanje na fabrička podešavanja — pre resetovanja se automatski pravi kopija.</p>
+        </section>
+
+        <section id="hosting">
+          <h2>Pristup svom računaru preko interneta</h2>
+          <p>Ovako bezbedno otvaraš svoj Windows računar za povezivanje sa bilo kog mesta, preko svog domena i besplatnog <b>Cloudflare Zero Trust</b> naloga — bez otvaranja portova na ruteru i bez javne IP adrese.</p>
+          <div class="flow"><span>Mac (MacRDP)</span><i></i><span>Cloudflare<br><small>prijava + šifrovanje</small></span><i></i><span>Windows PC</span></div>
+          <p class="note"><b>Nikada ne prosleđuj port 3389 na ruteru direktno ka internetu.</b> Takvi računari se napadaju automatski, u roku od nekoliko minuta. Cloudflare Tunnel radi obrnuto: Windows se sam povezuje ka Cloudflare-u, a na ruteru ne otvaraš ništa.</p>
+
+          <h3>Šta ti treba</h3>
+          <ul>
+            <li>Windows 10/11 <b>Pro</b> ili Enterprise, ili Windows Server (Home verzija ne može da prima RDP konekcije).</li>
+            <li>Domen čiji su DNS serveri prebačeni na Cloudflare (Cloudflare → <b>Add a domain</b>).</li>
+            <li>Besplatan Cloudflare nalog sa uključenim Zero Trust-om.</li>
+          </ul>
+
+          <h3>1. Podešavanja u Windows-u</h3>
+          <ol>
+            <li><b>Uključi Remote Desktop:</b> Settings → System → Remote Desktop → On. Ostavi uključeno <b>„Require devices to use Network Level Authentication (NLA)“</b>.</li>
+            <li><b>Napravi poseban nalog za pristup</b> sa jakom lozinkom (najmanje 14 znakova) i dodaj ga u Remote Desktop users (isti ekran → <i>Remote Desktop users</i>). Izbegavaj nalog bez lozinke ili sa lozinkom koju koristiš negde drugde.</li>
+            <li><b>Zaključavanje posle pogrešnih lozinki:</b> pokreni <code>secpol.msc</code> → Account Policies → Account Lockout Policy → npr. 5 pokušaja, 15 minuta zaključavanja.</li>
+            <li><b>Firewall:</b> Windows Defender Firewall → Advanced settings → Inbound Rules → pravila <i>Remote Desktop</i> ostavi uključena samo za <i>Private</i> mrežu, nikako za <i>Public</i>. Tunel se povezuje lokalno, pa mu otvoren port spolja ne treba.</li>
+            <li><b>Da računar bude dostupan:</b> Settings → System → Power → Sleep: <i>Never</i> (bar kad je na struji). Redovno instaliraj Windows Update.</li>
+          </ol>
+
+          <h3>2. Cloudflare Tunnel na Windows računaru</h3>
+          <ol>
+            <li>U Cloudflare dashboard-u otvori <b>Networking → Tunnels → Create a tunnel</b>, daj mu ime (npr. <code>kancelarija-pc</code>) i klikni <b>Create Tunnel</b>.</li>
+            <li>Izaberi <b>Windows</b>, kopiraj komandu za instalaciju koju dashboard prikaže i pokreni je u <b>Command Prompt-u kao administrator</b>. Tunel se instalira kao Windows servis i sam se pokreće posle restarta.</li>
+            <li>U tunelu otvori karticu <b>Routes → Add route → Published application</b>. Upiši poddomen (npr. <code>rdp</code>), izaberi svoj domen, za <b>Service</b> izaberi <b>RDP</b> i upiši <code>localhost:3389</code>.</li>
+          </ol>
+          <p>Ako mreža ima strog firewall, mora biti dozvoljen <b>odlazni</b> saobraćaj na port 7844.</p>
+
+          <h3>3. Ko sme da se poveže (Cloudflare Access)</h3>
+          <ol>
+            <li>Otvori <b>Zero Trust → Access controls → Applications → Create new application → Self-hosted</b> i dodaj isti hostname, npr. <code>rdp.tvojdomen.com</code>.</li>
+            <li>Napravi politiku <b>Allow</b> i u <i>Include</i> navedi samo e-mail adrese ljudi koji smeju da pristupe. Sve ostalo je podrazumevano zabranjeno.</li>
+            <li>Kao metod prijave ostavi jednokratni kod na e-mail ili poveži Google/Microsoft nalog. Tako, pored Windows lozinke, svako mora da potvrdi i svoj e-mail.</li>
+          </ol>
+
+          <h3>4. Povezivanje sa Mac-a</h3>
+          <ol>
+            <li>Instaliraj <code>cloudflared</code> (jednom, preko <a href="https://brew.sh">Homebrew-a</a>):
+              <pre>brew install cloudflared</pre></li>
+            <li>Pokreni lokalni ulaz u tunel i ostavi Terminal otvoren dok radiš:
+              <pre>cloudflared access rdp --hostname rdp.tvojdomen.com --url rdp://localhost:3389</pre></li>
+            <li>U MacRDP-u dodaj PC sa adresom <code>localhost:3389</code> i Windows korisnikom iz koraka 1, pa se poveži. Prvi put se otvara browser za Cloudflare prijavu.</li>
+          </ol>
+          <p>Za više računara: svaki dobija svoj poddomen i svoj lokalni port, npr. <code>--url rdp://localhost:3390</code> i u MacRDP-u <code>localhost:3390</code>.</p>
+
+          <h3>Provera bezbednosti</h3>
+          <ul class="check">
+            <li>Na ruteru nema prosleđenog porta 3389.</li>
+            <li>NLA je uključen, nalog ima jaku i jedinstvenu lozinku.</li>
+            <li>Access politika dozvoljava samo navedene e-mail adrese.</li>
+            <li>Windows i <code>cloudflared</code> su ažurni.</li>
+          </ul>
+          <p class="fine">Nazivi menija odgovaraju Cloudflare dashboard-u iz decembra 2026. i mogu se vremenom malo promeniti. Detalji: <a href="https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/rdp/">Cloudflare dokumentacija za RDP</a>.</p>
+        </section>
+
+        <section id="problemi">
+          <h2>Rešavanje problema</h2>
+          <h3>Ne mogu da se povežem</h3>
+          <ul>
+            <li>Proveri adresu i port (podrazumevano 3389).</li>
+            <li>Na Windows-u mora biti uključen Remote Desktop (Settings → System → Remote Desktop).</li>
+            <li>Firewall ili ruter moraju da propuštaju vezu; van firme je često potreban VPN ili RD Gateway.</li>
+            <li>U listi <b>Aktivne sesije</b> otvori log — tamo piše tačan razlog greške.</li>
+          </ul>
+          <h3>Upozorenje o sertifikatu</h3>
+          <p>Ako je sertifikat servera obnovljen ili je server nov, u izmeni konekcije klikni <b>Sinhronizuj sertifikat sa servera</b>. Način provere se menja u opciji <b>Provera sertifikata</b>.</p>
+          <h3>Pogrešno korisničko ime ili lozinka</h3>
+          <p>Proveri format korisničkog imena za domen (<code>FIRMA\korisnik</code>) i izmeni lozinku u konekciji.</p>
+          <h3>Nešto ne radi kako treba</h3>
+          <p><b>Podešavanja → Održavanje → Pokreni proveru.</b> Oštećeni podaci se vraćaju iz rezervne kopije; po potrebi vrati aplikaciju na fabrička podešavanja.</p>
+        </section>
+
+        <section id="deinstalacija">
+          <h2>Deinstalacija</h2>
+          <p>Prevuci MacRDP iz foldera Applications u Trash. Ako želiš da obrišeš i podatke: folder <code>~/Library/Application Support/MacRDP</code> i lozinke u aplikaciji Keychain Access pod <code>com.macrdp.credentials</code>.</p>
+        </section>
+      </div>
+
+      <!-- ======================= ENGLISH ======================= -->
+      <div data-l="en">
+        <section id="instalacija-en">
+          <h2>Installation</h2>
+          <ol>
+            <li>Download <a href="MacRDP.dmg" download>MacRDP.dmg</a> and open it.</li>
+            <li>In the window that appears, drag the <b>MacRDP</b> icon onto the <b>Applications</b> folder.</li>
+            <li>Eject the disk (⏏ next to “MacRDP” in Finder). You can delete the DMG afterwards.</li>
+          </ol>
+          <p class="note">Works on any Mac running macOS 10.15 Catalina or later, on both Apple Silicon and Intel. On macOS 10.15–12 the app uses a classic interface with the same features. The RDP engine (FreeRDP) is built in — nothing else to install.</p>
+        </section>
+
+        <section id="prvo-en">
+          <h2>First launch</h2>
+          <p>Open MacRDP from the Applications folder or Launchpad.</p>
+          <p>If macOS says the app is from an unidentified developer: <b>right-click</b> MacRDP → <b>Open</b> → <b>Open</b>. You only need to do this once.</p>
+          <p>When you close the main window, MacRDP stays in the <b>menu bar</b> (top right), where you can connect quickly or see active sessions.</p>
+        </section>
+
+        <section id="konekcija-en">
+          <h2>New connection</h2>
+          <ol>
+            <li>Click <b>Add PC</b> or press <kbd>⌘</kbd><kbd>N</kbd>.</li>
+            <li>Enter the computer's address — a name (<code>server.company.com</code>) or an IP address (<code>192.168.1.20</code>). If the server doesn't use port 3389, add it: <code>server.company.com:3390</code>.</li>
+            <li>Enter the user name (for a domain: <code>COMPANY\user</code> or <code>user@company.com</code>) and password. The password is stored in the macOS Keychain.</li>
+            <li>Save, then <b>double-click</b> the connection to connect.</li>
+          </ol>
+          <h3>Importing .rdp files</h3>
+          <p>If you already have an <code>.rdp</code> file (e.g. from your IT department), import it with <kbd>⌘</kbd><kbd>O</kbd> or just double-click it in Finder.</p>
+          <h3>RD Gateway</h3>
+          <p>If your company uses a Remote Desktop Gateway, enter the gateway address in the connection settings and, if needed, separate sign-in details.</p>
+        </section>
+
+        <section id="sesija-en">
+          <h2>During a session</h2>
+          <table>
+            <tr><th>Display</th><td>Full screen or window, Retina/HiDPI, dynamic resolution that follows the window size, multiple monitors and scaling.</td></tr>
+            <tr><th>Clipboard</th><td>Copy text, images and files both ways between your Mac and Windows.</td></tr>
+            <tr><th>Sound</th><td>Sound from the remote computer and your Mac's microphone.</td></tr>
+            <tr><th>Folders and drives</th><td>Local folders and network drives (SMB, FTP, SFTP, WebDAV) appear in Windows as <code>\\tsclient\Name</code>.</td></tr>
+            <tr><th>Printers</th><td>Your Mac's printers are available in Windows.</td></tr>
+            <tr><th>Weak networks</th><td>If the connection drops, MacRDP reconnects automatically. Travel mode reduces bandwidth for hotel, hotspot or train Wi-Fi.</td></tr>
+          </table>
+        </section>
+
+        <section id="podesavanja-en">
+          <h2>Settings</h2>
+          <p>Open them from <b>MacRDP → Settings</b> or with <kbd>⌘</kbd><kbd>,</kbd>.</p>
+          <h3>Appearance and language</h3>
+          <p>Glossy or classic theme, light, dark or system mode, accent color (including your own) and language — English or Serbian.</p>
+          <h3>Updates</h3>
+          <p>MacRDP checks for new versions on its own and installs them with one click. It only installs packages with a valid digital signature. To check manually: <b>MacRDP → Check for Updates…</b></p>
+          <h3>Maintenance</h3>
+          <p>The integrity check finds damaged settings or files and repairs them with one click. You can also back up your data and reset MacRDP to factory settings — a backup is made automatically before any reset.</p>
+        </section>
+
+        <section id="hosting-en">
+          <h2>Reach your PC over the internet</h2>
+          <p>This is how to securely open your Windows PC to connections from anywhere, using your own domain and a free <b>Cloudflare Zero Trust</b> account — no open router ports and no public IP address needed.</p>
+          <div class="flow"><span>Mac (MacRDP)</span><i></i><span>Cloudflare<br><small>sign-in + encryption</small></span><i></i><span>Windows PC</span></div>
+          <p class="note"><b>Never forward port 3389 on your router straight to the internet.</b> Such computers are attacked automatically within minutes. Cloudflare Tunnel works the other way round: Windows connects out to Cloudflare, and nothing is opened on the router.</p>
+
+          <h3>What you need</h3>
+          <ul>
+            <li>Windows 10/11 <b>Pro</b> or Enterprise, or Windows Server (the Home edition cannot accept RDP connections).</li>
+            <li>A domain whose DNS is moved to Cloudflare (Cloudflare → <b>Add a domain</b>).</li>
+            <li>A free Cloudflare account with Zero Trust enabled.</li>
+          </ul>
+
+          <h3>1. Windows settings</h3>
+          <ol>
+            <li><b>Turn on Remote Desktop:</b> Settings → System → Remote Desktop → On. Keep <b>“Require devices to use Network Level Authentication (NLA)”</b> enabled.</li>
+            <li><b>Create a dedicated account for remote access</b> with a strong password (at least 14 characters) and add it to Remote Desktop users (same screen → <i>Remote Desktop users</i>). Avoid accounts with no password or a password you use elsewhere.</li>
+            <li><b>Lock out repeated wrong passwords:</b> run <code>secpol.msc</code> → Account Policies → Account Lockout Policy → e.g. 5 attempts, 15-minute lockout.</li>
+            <li><b>Firewall:</b> Windows Defender Firewall → Advanced settings → Inbound Rules → keep the <i>Remote Desktop</i> rules enabled for the <i>Private</i> network only, never <i>Public</i>. The tunnel connects locally, so it needs no port open from outside.</li>
+            <li><b>Keep the PC reachable:</b> Settings → System → Power → Sleep: <i>Never</i> (at least when plugged in). Install Windows Update regularly.</li>
+          </ol>
+
+          <h3>2. Cloudflare Tunnel on the Windows PC</h3>
+          <ol>
+            <li>In the Cloudflare dashboard open <b>Networking → Tunnels → Create a tunnel</b>, name it (e.g. <code>office-pc</code>) and click <b>Create Tunnel</b>.</li>
+            <li>Choose <b>Windows</b>, copy the install command the dashboard shows and run it in <b>Command Prompt as administrator</b>. The tunnel installs as a Windows service and starts on its own after a restart.</li>
+            <li>In the tunnel, open <b>Routes → Add route → Published application</b>. Enter a subdomain (e.g. <code>rdp</code>), pick your domain, set <b>Service</b> to <b>RDP</b> and enter <code>localhost:3389</code>.</li>
+          </ol>
+          <p>If the network has a strict firewall, <b>outbound</b> traffic to port 7844 must be allowed.</p>
+
+          <h3>3. Who may connect (Cloudflare Access)</h3>
+          <ol>
+            <li>Open <b>Zero Trust → Access controls → Applications → Create new application → Self-hosted</b> and add the same hostname, e.g. <code>rdp.yourdomain.com</code>.</li>
+            <li>Create an <b>Allow</b> policy and under <i>Include</i> list only the e-mail addresses of people who may connect. Everything else is denied by default.</li>
+            <li>For sign-in, keep the one-time e-mail code or connect a Google/Microsoft account. That way everyone has to confirm their e-mail on top of the Windows password.</li>
+          </ol>
+
+          <h3>4. Connecting from your Mac</h3>
+          <ol>
+            <li>Install <code>cloudflared</code> (once, via <a href="https://brew.sh">Homebrew</a>):
+              <pre>brew install cloudflared</pre></li>
+            <li>Start the local entry to the tunnel and keep Terminal open while you work:
+              <pre>cloudflared access rdp --hostname rdp.yourdomain.com --url rdp://localhost:3389</pre></li>
+            <li>In MacRDP, add a PC with the address <code>localhost:3389</code> and the Windows user from step 1, then connect. The first time, a browser opens for the Cloudflare sign-in.</li>
+          </ol>
+          <p>For several PCs: give each its own subdomain and its own local port, e.g. <code>--url rdp://localhost:3390</code> and <code>localhost:3390</code> in MacRDP.</p>
+
+          <h3>Security checklist</h3>
+          <ul class="check">
+            <li>No port 3389 is forwarded on the router.</li>
+            <li>NLA is on and the account has a strong, unique password.</li>
+            <li>The Access policy allows only the listed e-mail addresses.</li>
+            <li>Windows and <code>cloudflared</code> are up to date.</li>
+          </ul>
+          <p class="fine">Menu names match the Cloudflare dashboard as of December 2026 and may change slightly over time. Details: <a href="https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/rdp/">Cloudflare RDP documentation</a>.</p>
+        </section>
+
+        <section id="problemi-en">
+          <h2>Troubleshooting</h2>
+          <h3>I can't connect</h3>
+          <ul>
+            <li>Check the address and port (3389 by default).</li>
+            <li>Remote Desktop must be enabled on the Windows PC (Settings → System → Remote Desktop).</li>
+            <li>The firewall or router must allow the connection; outside the office you often need a VPN or RD Gateway.</li>
+            <li>Open the log in <b>Active sessions</b> — it shows the exact reason.</li>
+          </ul>
+          <h3>Certificate warning</h3>
+          <p>If the server certificate was renewed or the server is new, edit the connection and click <b>Sync certificate from server</b>. The checking mode is set under <b>Certificate verification</b>.</p>
+          <h3>Wrong user name or password</h3>
+          <p>Check the domain user name format (<code>COMPANY\user</code>) and update the password in the connection.</p>
+          <h3>Something isn't working right</h3>
+          <p><b>Settings → Maintenance → Run check.</b> Damaged data is restored from a backup; if needed, reset the app to factory settings.</p>
+        </section>
+
+        <section id="deinstalacija-en">
+          <h2>Uninstall</h2>
+          <p>Drag MacRDP from Applications to the Trash. To remove your data too: the folder <code>~/Library/Application Support/MacRDP</code> and the passwords in Keychain Access under <code>com.macrdp.credentials</code>.</p>
+        </section>
+      </div>
+
+    </article>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>© <span data-year>2026</span> MacRDP</span>
+    <nav>
+      <a href="uputstvo.html" data-sr="Uputstvo" data-en="Instructions">Uputstvo</a>
+      <a href="docs/licence.pdf" data-sr="Licence" data-en="Licenses">Licence</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="lang.js"></script>
+<script>
+// Linkovi iz sadržaja vode na sekciju aktivnog jezika
+document.querySelectorAll('.toc a[href^="#"]').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    var id = a.getAttribute('href').slice(1);
+    var target = document.getElementById(document.documentElement.lang === 'en' ? id + '-en' : id);
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); history.replaceState(null, '', '#' + id); }
+  });
+});
+</script>
+</body>
+</html>

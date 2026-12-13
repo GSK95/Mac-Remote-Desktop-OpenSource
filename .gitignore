@@ -1,0 +1,8 @@
+.build/
+dist/
+.DS_Store
+*.xcodeproj/
+.swiftpm/
+# podaci servera za ažuriranja (adresa, FTP nalog) — nikad u repozitorijum
+scripts/update_server.conf
+*.key

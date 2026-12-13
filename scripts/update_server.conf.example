@@ -1,0 +1,16 @@
+# Kopiraj u scripts/update_server.conf i popuni. Ovaj fajl NE sadrži lozinku
+# (lozinka za FTP se čuva u macOS Keychain-u, pita se pri prvoj objavi).
+
+# FTP pristup Hostinger hosting-u (hPanel → Fajlovi → FTP nalozi)
+FTP_HOST="ftp.tvoj-domen.com"
+FTP_USER="u123456789.tvoj-domen.com"
+FTP_DIR="public_html/macrdp"        # folder na serveru gde idu update.json i .zip
+
+# Javna HTTPS adresa istog foldera (odavde aplikacija čita update.json)
+PUBLIC_URL="https://tvoj-domen.com/macrdp"
+
+# 1 = FTP sa TLS-om (FTPS, preporučeno; Hostinger ga podržava). 0 = običan FTP (lozinka ide nešifrovano).
+FTP_TLS=1
+
+# Ime za proveru TLS sertifikata (Hostinger: sertifikat je *.hstgr.io, npr. srv1234.hstgr.io). Prazno = FTP_HOST.
+FTP_TLS_NAME=""

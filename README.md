@@ -14,6 +14,18 @@ može da koristi i Microsoft Windows App.
 - Universal: **Apple Silicon i Intel**
 - RDP motor (FreeRDP 3) je ugrađen — ništa dodatno ne treba da se instalira
 
+## MacRDP Host za Windows
+
+**[⬇ MacRDP-Host-windows.zip](https://github.com/GSK95/Mac-Remote-Desktop-OpenSource/releases/latest/download/MacRDP-Host-windows.zip)** — mali program za Windows računar na koji se povezuješ.
+Proveri i jednim klikom podesi Remote Desktop, NLA, firewall (samo privatne mreže), servis, pristup naloga,
+spavanje i Windows Hello prijavu, pa pokaže adresu i korisničko ime za MacRDP (i napravi `.rdp` fajl).
+Svaka izmena traži Windows UAC dozvolu; sam program ne radi kao administrator, ništa ne instalira i ne radi u pozadini.
+Windows 10/11 Pro, Enterprise ili Education, x64 i ARM64. Izvorni kod je u [`windows/`](windows/) (Go, bez zavisnosti).
+
+```bash
+./scripts/build_windows.sh           # dist/windows/MacRDP-Host-<verzija>-windows.zip (sa Mac-a, treba Go)
+```
+
 ## Build iz izvornog koda
 
 ```bash

@@ -6,3 +6,6 @@ dist/
 # podaci servera za ažuriranja (adresa, FTP nalog) — nikad u repozitorijum
 scripts/update_server.conf
 *.key
+
+# Windows build
+windows/rsrc_windows_*.syso

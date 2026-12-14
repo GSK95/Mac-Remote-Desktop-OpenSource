@@ -206,3 +206,14 @@ html[lang="sr"] [data-l="en"], html[lang="en"] [data-l="sr"] { display: none; }
 .check li::before { content: ""; position: absolute; left: 2px; top: 6px; width: 12px; height: 7px; border-left: 2px solid var(--ok); border-bottom: 2px solid var(--ok); transform: rotate(-45deg); }
 .fine { font-size: 13.5px; margin-top: 18px !important; }
 @media (max-width: 600px) { .flow { flex-direction: column; } .flow span { width: 100%; } .flow i { flex: 0 0 22px; width: 1.5px; height: 22px; } .flow i::after { display: none; } }
+
+/* MacRDP Host (Windows) */
+.host { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: center;
+        padding: 40px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--soft); }
+.host h2 { margin-top: 2px; }
+.host .lead { font-size: 16.5px; margin-top: 16px; }
+.host .cta { margin-top: 26px; }
+.host-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; font-size: 15px; }
+.host-list li { display: flex; gap: 10px; align-items: baseline; }
+.host-list li::before { content: "✓"; color: var(--ok); font-weight: 700; }
+@media (max-width: 860px) { .host { grid-template-columns: 1fr; gap: 28px; padding: 28px; } }

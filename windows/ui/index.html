@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MacRDP Host</title>
+<link rel="icon" href="/icon.png">
+<style>
+:root {
+  --bg: #ffffff; --soft: #f5f7fa; --line: #e6e9ef; --ink: #0e1726; --muted: #5b6577;
+  --accent: #0b63f0; --accent-ink: #0a52c7; --ok: #16a34a; --warn: #d97706; --bad: #dc2626;
+  --radius: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0d1117; --soft: #151b24; --line: #232b37; --ink: #e8edf5; --muted: #8b96a8;
+          --accent: #3b82f6; --accent-ink: #60a5fa; --ok: #22c55e; --warn: #f59e0b; --bad: #f87171; }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--soft); color: var(--ink);
+  font: 14px/1.5 "Segoe UI Variable Text", "Segoe UI", -apple-system, Roboto, sans-serif; }
+h1, h2, h3 { margin: 0; letter-spacing: -0.01em; }
+p { margin: 0; }
+button { font: inherit; }
+.top { height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 22px;
+       background: var(--bg); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 16px; }
+.brand small { color: var(--muted); font-weight: 500; font-size: 12.5px; }
+.top-r { display: flex; gap: 8px; }
+.ghost { background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 7px; padding: 4px 11px;
+         cursor: pointer; font-size: 13px; font-weight: 600; }
+.ghost:hover { border-color: var(--muted); }
+main { max-width: 1060px; margin: 0 auto; padding: 22px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 18px; align-items: start; }
+@media (max-width: 820px) { main { grid-template-columns: 1fr; } }
+.card { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.col { display: grid; gap: 18px; }
+.card h2 { font-size: 15.5px; font-weight: 650; margin-bottom: 4px; }
+.sub { color: var(--muted); font-size: 13px; }
+
+.banner { display: flex; gap: 14px; align-items: center; padding: 16px; border-radius: 10px; margin: 14px 0 6px;
+          background: var(--soft); border: 1px solid var(--line); }
+.banner .big { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; flex: none; color: #fff; font-weight: 700; }
+.banner.ok .big { background: var(--ok); } .banner.bad .big { background: var(--bad); } .banner.wait .big { background: var(--muted); }
+.banner strong { display: block; font-size: 15px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 16px; border-radius: 8px; border: 0;
+       background: var(--accent); color: #fff; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.btn:hover { background: var(--accent-ink); }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn.sm { height: 28px; padding: 0 11px; font-size: 12.5px; }
+.btn.line { background: none; color: var(--accent); border: 1px solid var(--line); }
+.btn.line:hover { border-color: var(--accent); }
+.btn.danger { background: none; color: var(--bad); border: 1px solid var(--line); }
+.btn.danger:hover { border-color: var(--bad); }
+
+.checks { list-style: none; margin: 10px 0 0; padding: 0; }
+.checks li { display: flex; gap: 12px; align-items: flex-start; padding: 11px 0; border-top: 1px solid var(--line); }
+.checks li:first-child { border-top: 0; }
+.ic { width: 20px; height: 20px; border-radius: 50%; flex: none; margin-top: 1px; display: grid; place-items: center;
+      font-size: 12px; font-weight: 700; color: #fff; }
+.ic.ok { background: var(--ok); } .ic.warn { background: var(--warn); } .ic.bad { background: var(--bad); }
+.ic.na { background: var(--line); color: var(--muted); }
+.checks .tx { flex: 1; min-width: 0; }
+.checks .tx b { font-weight: 600; }
+.checks .tx p { color: var(--muted); font-size: 12.8px; margin-top: 1px; }
+
+.kv { display: grid; gap: 10px; margin-top: 14px; }
+.row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: var(--soft); border: 1px solid var(--line); border-radius: 9px; }
+.row .l { flex: 1; min-width: 0; }
+.row small { display: block; color: var(--muted); font-size: 12px; }
+.row code { font: 600 15px/1.3 "Cascadia Mono", Consolas, monospace; word-break: break-all; }
+.tag { font-size: 11px; font-weight: 600; color: var(--accent); border: 1px solid currentColor; border-radius: 5px; padding: 0 5px; margin-left: 6px; vertical-align: 1px; }
+.note { margin-top: 12px; font-size: 12.8px; color: var(--muted); }
+.note b { color: var(--ink); font-weight: 600; }
+ol.steps { margin: 12px 0 0; padding-left: 20px; color: var(--muted); font-size: 13px; }
+ol.steps li { margin: 3px 0; }
+ol.steps b { color: var(--ink); font-weight: 600; }
+
+.adv { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+input[type=number] { width: 110px; height: 34px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg);
+                     color: var(--ink); padding: 0 10px; font: inherit; }
+.sep { height: 1px; background: var(--line); margin: 16px 0; }
+.links { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; }
+.lnk { color: var(--accent); font-weight: 600; cursor: pointer; background: none; border: 0; padding: 0; font-size: 13px; }
+.lnk:hover { color: var(--accent-ink); }
+footer { grid-column: 1 / -1; text-align: center; color: var(--muted); font-size: 12px; padding: 4px 0 10px; }
+
+.overlay { position: fixed; inset: 0; background: color-mix(in srgb, var(--bg) 70%, transparent); display: none;
+           place-items: center; z-index: 20; backdrop-filter: blur(2px); }
+.overlay.on { display: grid; }
+.overlay .box { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 22px 26px; text-align: center; max-width: 360px; }
+.spin { width: 26px; height: 26px; border: 3px solid var(--line); border-top-color: var(--accent); border-radius: 50%;
+        margin: 0 auto 12px; animation: s 0.8s linear infinite; }
+@keyframes s { to { transform: rotate(360deg); } }
+.toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: var(--ink); color: var(--bg);
+         padding: 9px 16px; border-radius: 9px; font-size: 13px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 30; max-width: 80vw; }
+.toast.on { opacity: 1; }
+.skel { color: var(--muted); padding: 18px 0; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="/icon.png" width="26" height="26" alt="">MacRDP Host <small data-t="tagline"></small></div>
+  <div class="top-r">
+    <button class="ghost" id="refresh" data-t="refresh"></button>
+    <button class="ghost" id="lang"></button>
+  </div>
+</header>
+
+<main>
+  <div class="col">
+    <section class="card">
+      <h2 data-t="readyTitle"></h2>
+      <p class="sub" data-t="readySub"></p>
+      <div id="banner" class="banner wait"><div class="big">…</div><div><strong data-t="checking"></strong></div></div>
+      <ul class="checks" id="checks"><li class="skel" data-t="checking"></li></ul>
+    </section>
+
+    <section class="card">
+      <h2 data-t="advTitle"></h2>
+      <p class="sub" data-t="portSub"></p>
+      <div class="adv">
+        <input type="number" id="port" min="1024" max="65535">
+        <button class="btn line sm" id="portApply" data-t="apply"></button>
+        <button class="btn line sm" id="portReset" data-t="portDefault"></button>
+      </div>
+      <div class="sep"></div>
+      <div class="adv">
+        <button class="btn danger sm" id="off" data-t="turnOff"></button>
+        <button class="lnk" data-open="settings-rd" data-t="winSettings"></button>
+      </div>
+    </section>
+  </div>
+
+  <div class="col">
+    <section class="card">
+      <h2 data-t="connTitle"></h2>
+      <p class="sub" data-t="connSub"></p>
+      <div class="kv" id="conn"><div class="skel" data-t="checking"></div></div>
+      <ol class="steps" id="macSteps"></ol>
+    </section>
+
+    <section class="card">
+      <h2 data-t="netTitle"></h2>
+      <p class="sub" data-t="netSub"></p>
+      <p class="note" id="cfState"></p>
+      <div class="links">
+        <button class="lnk" id="guide" data-t="guide"></button>
+        <button class="lnk" data-open="site" data-t="site"></button>
+      </div>
+    </section>
+  </div>
+
+  <footer>MacRDP Host {{VERSION}} · <button class="lnk" data-open="github">GitHub</button></footer>
+</main>
+
+<div class="overlay" id="ov"><div class="box"><div class="spin"></div><strong data-t="uacTitle"></strong><p class="sub" data-t="uacSub" style="margin-top:6px"></p></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const TOKEN = "{{TOKEN}}";
+const T = {
+  sr: {
+    tagline: "za Windows", refresh: "Osveži", langBtn: "EN",
+    readyTitle: "Spremnost za MacRDP", readySub: "Šta ovaj računar treba da bi se na njega povezao sa Mac-a.",
+    checking: "Proveravam…",
+    ready: "Spreman za povezivanje", readyMsg: "Poveži se iz MacRDP-a sa podacima desno.",
+    notReady: "Još nije spreman", notReadyMsg: "Klikni „Podesi sve“ — Windows će jednom tražiti administratorsku dozvolu.",
+    warnOnly: "Spreman, uz preporuke", warnMsg: "Povezivanje radi; preporuke ispod su opcione.",
+    fixAll: "Podesi sve", fix: "Popravi", open: "Otvori",
+    c_edition: "Windows izdanje", c_edition_ok: "{p} podržava Remote Desktop.",
+    c_edition_bad: "{p} (Home) ne može da prima Remote Desktop konekcije. Potreban je Pro, Enterprise ili Education.",
+    c_edition_btn: "Nadogradnja",
+    c_rdp: "Remote Desktop", c_rdp_ok: "Uključen.", c_rdp_bad: "Isključen — konekcije se odbijaju.",
+    c_rdp_policy: "Isključen grupnom politikom organizacije. Obrati se administratoru.",
+    c_nla: "Autentifikacija na nivou mreže (NLA)", c_nla_ok: "Uključena — lozinka se proverava pre otvaranja sesije.",
+    c_nla_bad: "Isključena. Preporučeno je da bude uključena radi bezbednosti.",
+    c_fw: "Windows firewall", c_fw_ok: "Dozvoljava Remote Desktop na portu {port}, samo na privatnim mrežama.", c_fw_off: "Firewall je isključen.",
+    c_fw_bad: "Blokira port {port}.", c_fw_public: "Dozvoljava port {port} i na javnim mrežama — „Popravi“ ga ograničava na privatne.",
+    c_net: "Mreža", c_net_ok: "„{n}“ je privatna mreža.", c_net_btn: "Postavi kao privatnu",
+    c_net_bad: "„{n}“ je označena kao javna, pa Windows ne prima Remote Desktop sa drugih računara na njoj. Ako je ovo tvoja kućna ili poslovna mreža, postavi je kao privatnu.",
+    confirmPrivate: "Označiti trenutnu mrežu kao privatnu? Uradi to samo za kućnu ili poslovnu mrežu kojoj veruješ, ne za javni Wi-Fi.",
+    notReadyManual: "Pogledaj stavke označene crvenom.", c_fw_unknown: "Nije moguće proveriti pravila — klikni „Popravi“ da ih uključiš.",
+    c_svc: "Remote Desktop servis", c_svc_ok: "Radi i čeka konekcije na portu {port}.",
+    c_svc_bad: "Ne sluša na portu {port}.", c_svc_na: "Biće aktivan kad se uključi Remote Desktop.",
+    c_user: "Pristup za tvoj nalog", c_user_ok: "„{u}“ sme da se poveže ({why}).", why_admin: "administrator", why_group: "Remote Desktop Users",
+    c_user_bad: "„{u}“ nije administrator ni član grupe Remote Desktop Users.",
+    c_pl: "Prijava samo preko Windows Hello", c_pl_bad: "Uključena je prijava bez lozinke (samo PIN/lice). RDP traži lozinku naloga — isključi ovu opciju.",
+    c_sleep: "Stanje spavanja", c_sleep_ok: "Na struji računar ne odlazi u spavanje.",
+    c_sleep_bad: "Na struji računar zaspi posle {m} min — tada se ne možeš povezati.",
+    connTitle: "Poveži se sa Mac-a", connSub: "Ove podatke upiši u MacRDP: Dodaj PC → Host i Korisnik.",
+    address: "Adresa (lokalna mreža)", main: "glavna", noIp: "Nema mrežne adrese — proveri da li je računar na mreži.",
+    pcName: "Ime računara", userName: "Korisničko ime", password: "Lozinka",
+    passwordMsg: "lozinka tvog Windows naloga (ne PIN)",
+    msNote: "<b>Microsoft nalog:</b> korisničko ime je email naloga, a lozinka je lozinka Microsoft naloga. Ako se na Windows prijavljuješ samo PIN-om, jednom se prijavi lozinkom.",
+    copy: "Kopiraj", copied: "Kopirano", rdpFile: ".rdp",
+    mac1: "Na Mac-u otvori <b>MacRDP</b> i klikni <b>Dodaj PC</b>.",
+    mac2: "Za <b>Host</b> upiši adresu iznad, za <b>Korisnik</b> korisničko ime.",
+    mac3: "Ili sačuvaj <b>.rdp</b> fajl, prebaci ga na Mac i uvezi ga u MacRDP-u preko <b>Uvezi .rdp</b>.",
+    advTitle: "Napredno", portSub: "Port na kom Remote Desktop prima konekcije (podrazumevano 3389). Promena prekida aktivne sesije.",
+    apply: "Primeni", portDefault: "Vrati 3389", turnOff: "Isključi Remote Desktop", winSettings: "Windows podešavanja →",
+    netTitle: "Pristup preko interneta",
+    netSub: "Ne otvaraj port 3389 na ruteru — to je najčešći put za napade. Van kuće se poveži bezbedno preko Cloudflare Tunnel-a, sa prijavom i bez otvorenih portova.",
+    guide: "Uputstvo: Cloudflare Tunnel →", site: "MacRDP sajt →",
+    cfOn: "cloudflared servis je instaliran ({s}).", cfOff: "cloudflared nije instaliran na ovom računaru.",
+    uacTitle: "Čekam dozvolu…", uacSub: "Potvrdi u Windows prozoru „Kontrola korisničkog naloga“.",
+    doneOk: "Gotovo.", cancelled: "Otkazano — ništa nije promenjeno.", busy: "Druga izmena je u toku.",
+    failed: "Nije uspelo: ", portBad: "Port mora biti 3389 ili između 1024 i 65535.",
+    confirmOff: "Isključiti Remote Desktop? Konekcije na ovaj računar biće odbijene.",
+    confirmPort: "Promeniti port na {p}? Aktivne Remote Desktop sesije biće prekinute.",
+    statusErr: "Ne mogu da pročitam stanje: ",
+    stepNames: { rdp: "Remote Desktop", nla: "NLA", fw: "firewall", svc: "servis", sleep: "spavanje", passwordless: "Windows Hello", adduser: "pristup naloga", port: "port", off: "isključivanje", private: "mreža" }
+  },
+  en: {
+    tagline: "for Windows", refresh: "Refresh", langBtn: "SR",
+    readyTitle: "Ready for MacRDP", readySub: "What this PC needs so you can connect to it from a Mac.",
+    checking: "Checking…",
+    ready: "Ready to connect", readyMsg: "Connect from MacRDP with the details on the right.",
+    notReady: "Not ready yet", notReadyMsg: "Click “Set up everything” — Windows will ask for administrator permission once.",
+    warnOnly: "Ready, with suggestions", warnMsg: "Connecting works; the suggestions below are optional.",
+    fixAll: "Set up everything", fix: "Fix", open: "Open",
+    c_edition: "Windows edition", c_edition_ok: "{p} supports Remote Desktop.",
+    c_edition_bad: "{p} (Home) can't accept Remote Desktop connections. Pro, Enterprise or Education is required.",
+    c_edition_btn: "Upgrade",
+    c_rdp: "Remote Desktop", c_rdp_ok: "On.", c_rdp_bad: "Off — connections are refused.",
+    c_rdp_policy: "Turned off by your organization's group policy. Contact your administrator.",
+    c_nla: "Network Level Authentication (NLA)", c_nla_ok: "On — the password is checked before a session opens.",
+    c_nla_bad: "Off. Turning it on is recommended for security.",
+    c_fw: "Windows firewall", c_fw_ok: "Allows Remote Desktop on port {port}, on private networks only.", c_fw_off: "The firewall is off.",
+    c_fw_bad: "Blocks port {port}.", c_fw_public: "Allows port {port} on public networks too — “Fix” limits it to private ones.",
+    c_net: "Network", c_net_ok: "“{n}” is a private network.", c_net_btn: "Make private",
+    c_net_bad: "“{n}” is marked as public, so Windows won't accept Remote Desktop from other computers on it. If this is your home or work network, make it private.",
+    confirmPrivate: "Mark the current network as private? Only do this for a home or work network you trust, not for public Wi-Fi.",
+    notReadyManual: "See the items marked in red.", c_fw_unknown: "Couldn't read the rules — click “Fix” to turn them on.",
+    c_svc: "Remote Desktop service", c_svc_ok: "Running and waiting for connections on port {port}.",
+    c_svc_bad: "Not listening on port {port}.", c_svc_na: "Starts once Remote Desktop is on.",
+    c_user: "Access for your account", c_user_ok: "“{u}” may connect ({why}).", why_admin: "administrator", why_group: "Remote Desktop Users",
+    c_user_bad: "“{u}” is neither an administrator nor in the Remote Desktop Users group.",
+    c_pl: "Windows Hello-only sign-in", c_pl_bad: "Passwordless sign-in (PIN/face only) is on. RDP needs the account password — turn this option off.",
+    c_sleep: "Sleep", c_sleep_ok: "When plugged in, the PC doesn't go to sleep.",
+    c_sleep_bad: "When plugged in, the PC sleeps after {m} min — you can't connect then.",
+    connTitle: "Connect from your Mac", connSub: "Enter these in MacRDP: Add PC → Host and User.",
+    address: "Address (local network)", main: "main", noIp: "No network address — check that the PC is connected.",
+    pcName: "PC name", userName: "User name", password: "Password",
+    passwordMsg: "your Windows account password (not the PIN)",
+    msNote: "<b>Microsoft account:</b> the user name is the account email and the password is the Microsoft account password. If you only sign in to Windows with a PIN, sign in once with the password.",
+    copy: "Copy", copied: "Copied", rdpFile: ".rdp",
+    mac1: "On the Mac, open <b>MacRDP</b> and click <b>Add PC</b>.",
+    mac2: "Enter the address above as <b>Host</b> and the user name as <b>User</b>.",
+    mac3: "Or save the <b>.rdp</b> file, move it to the Mac and import it with <b>Import .rdp</b> in MacRDP.",
+    advTitle: "Advanced", portSub: "The port Remote Desktop listens on (default 3389). Changing it ends active sessions.",
+    apply: "Apply", portDefault: "Reset to 3389", turnOff: "Turn off Remote Desktop", winSettings: "Windows settings →",
+    netTitle: "Access over the internet",
+    netSub: "Don't open port 3389 on your router — it's the most common way in for attackers. Away from home, connect safely through Cloudflare Tunnel, with a sign-in and no open ports.",
+    guide: "Guide: Cloudflare Tunnel →", site: "MacRDP website →",
+    cfOn: "The cloudflared service is installed ({s}).", cfOff: "cloudflared isn't installed on this PC.",
+    uacTitle: "Waiting for permission…", uacSub: "Confirm in the Windows “User Account Control” window.",
+    doneOk: "Done.", cancelled: "Cancelled — nothing was changed.", busy: "Another change is in progress.",
+    failed: "Failed: ", portBad: "The port must be 3389 or between 1024 and 65535.",
+    confirmOff: "Turn off Remote Desktop? Connections to this PC will be refused.",
+    confirmPort: "Change the port to {p}? Active Remote Desktop sessions will end.",
+    statusErr: "Can't read the state: ",
+    stepNames: { rdp: "Remote Desktop", nla: "NLA", fw: "firewall", svc: "service", sleep: "sleep", passwordless: "Windows Hello", adduser: "account access", port: "port", off: "turning off", private: "network" }
+  }
+};
+
+let lang = (function () { try { return localStorage.getItem("lang") || "{{LANG}}"; } catch (e) { return "{{LANG}}"; } })();
+if (!T[lang]) lang = "en";
+let S = null;
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function t(k, v) {
+  let s = T[lang][k] ?? T.en[k] ?? k;
+  if (v) for (const n in v) s = s.split("{" + n + "}").join(v[n]);
+  return s;
+}
+
+async function api(path, body) {
+  const r = await fetch(path, { method: "POST", headers: { "X-Token": TOKEN, "Content-Type": "application/json" }, body: JSON.stringify(body || {}) });
+  if (r.status === 204) return null;
+  if (!r.ok) throw new Error(r.status + " " + (await r.text()));
+  return r.json();
+}
+
+function toast(msg) {
+  const el = $("#toast");
+  el.textContent = msg; el.classList.add("on");
+  clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove("on"), 3200);
+}
+
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach((el) => { el.innerHTML = t(el.dataset.t); });
+  $("#lang").textContent = t("langBtn");
+  render();
+}
+
+// ---------- checks ----------
+function checks(s) {
+  const port = s.port, list = [];
+  const home = s.homeEdition;
+  list.push(home
+    ? { id: "edition", lvl: "bad", title: t("c_edition"), msg: t("c_edition_bad", { p: esc(s.product) }), open: "activation", openLabel: t("c_edition_btn") }
+    : { id: "edition", lvl: "ok", title: t("c_edition"), msg: t("c_edition_ok", { p: esc(s.product) }) });
+  if (home) return list;
+
+  if (s.policyDeny === 1) list.push({ id: "rdp", lvl: "bad", title: t("c_rdp"), msg: t("c_rdp_policy") });
+  else list.push(s.rdpEnabled ? { id: "rdp", lvl: "ok", title: t("c_rdp"), msg: t("c_rdp_ok") }
+                              : { id: "rdp", lvl: "bad", title: t("c_rdp"), msg: t("c_rdp_bad"), fix: ["rdp", "fw", "svc"] });
+
+  if (s.policyNla === -1) list.push(s.nla ? { id: "nla", lvl: "ok", title: t("c_nla"), msg: t("c_nla_ok") }
+                                          : { id: "nla", lvl: "warn", title: t("c_nla"), msg: t("c_nla_bad"), fix: ["nla"] });
+
+  let fw;
+  if (!s.fwOn) fw = { lvl: "ok", msg: t("c_fw_off") };
+  else if (port === 3389 && !s.fwKnown) fw = { lvl: "warn", msg: t("c_fw_unknown"), fix: ["fw"] };
+  else if (s.fwAllowed && s.fwPublic) fw = { lvl: "warn", msg: t("c_fw_public", { port }), fix: ["fw"] };
+  else if (s.fwAllowed) fw = { lvl: "ok", msg: t("c_fw_ok", { port }) };
+  else fw = { lvl: "bad", msg: t("c_fw_bad", { port }), fix: ["fw"] };
+  list.push(Object.assign({ id: "fw", title: t("c_fw") }, fw));
+
+  const pn = s.primaryNet;
+  if (pn && pn.category === "Public") list.push({ id: "net", lvl: "bad", title: t("c_net"), msg: t("c_net_bad", { n: esc(pn.name) }), fix: ["private"], manual: true, fixLabel: t("c_net_btn") });
+  else if (pn) list.push({ id: "net", lvl: "ok", title: t("c_net"), msg: t("c_net_ok", { n: esc(pn.name) }) });
+
+  if (!s.rdpEnabled) list.push({ id: "svc", lvl: "na", title: t("c_svc"), msg: t("c_svc_na") });
+  else list.push(s.listening ? { id: "svc", lvl: "ok", title: t("c_svc"), msg: t("c_svc_ok", { port }) }
+                             : { id: "svc", lvl: "bad", title: t("c_svc"), msg: t("c_svc_bad", { port }), fix: ["svc"] });
+
+  const u = esc(s.user);
+  if (s.isAdmin || s.inRdpGroup) list.push({ id: "user", lvl: "ok", title: t("c_user"), msg: t("c_user_ok", { u, why: s.isAdmin ? t("why_admin") : t("why_group") }) });
+  else list.push({ id: "user", lvl: "bad", title: t("c_user"), msg: t("c_user_bad", { u }), fix: ["adduser"] });
+
+  if (s.passwordless) list.push({ id: "pl", lvl: s.msAccount ? "bad" : "warn", title: t("c_pl"), msg: t("c_pl_bad"), fix: ["passwordless"], open: "signin", openLabel: t("open") });
+
+  if (s.sleepAC === 0) list.push({ id: "sleep", lvl: "ok", title: t("c_sleep"), msg: t("c_sleep_ok") });
+  else if (s.sleepAC > 0) list.push({ id: "sleep", lvl: "warn", title: t("c_sleep"), msg: t("c_sleep_bad", { m: Math.round(s.sleepAC / 60) }), fix: ["sleep"], open: "power", openLabel: t("open") });
+  return list;
+}
+
+const ICON = { ok: "✓", warn: "!", bad: "×", na: "–" };
+
+function render() {
+  if (!S) return;
+  if (S.error) { $("#checks").innerHTML = '<li class="skel">' + esc(t("statusErr") + S.error) + "</li>"; return; }
+  const s = S.sys, list = checks(s);
+  const bad = list.filter((c) => c.lvl === "bad"), warn = list.filter((c) => c.lvl === "warn");
+  const fixAll = [...new Set([...bad, ...warn].filter((c) => !c.manual).flatMap((c) => c.fix || []))];
+
+  const b = $("#banner");
+  if (bad.length) {
+    b.className = "banner bad";
+    b.innerHTML = '<div class="big">!</div><div style="flex:1"><strong>' + t("notReady") + '</strong><p class="sub">' + (fixAll.length ? t("notReadyMsg") : t("notReadyManual")) + "</p></div>" +
+      (fixAll.length && !s.homeEdition ? '<button class="btn" id="fixAll">' + t("fixAll") + "</button>" : "");
+  } else {
+    b.className = "banner ok";
+    b.innerHTML = '<div class="big">✓</div><div style="flex:1"><strong>' + (warn.length ? t("warnOnly") : t("ready")) + '</strong><p class="sub">' + (warn.length ? t("warnMsg") : t("readyMsg")) + "</p></div>" +
+      (fixAll.length ? '<button class="btn line" id="fixAll">' + t("fixAll") + "</button>" : "");
+  }
+  const fa = $("#fixAll");
+  if (fa) fa.onclick = () => run(fixAll);
+
+  $("#checks").innerHTML = list.map((c, i) =>
+    '<li><span class="ic ' + c.lvl + '">' + ICON[c.lvl] + '</span><div class="tx"><b>' + c.title + "</b><p>" + c.msg + "</p></div>" +
+    (c.fix ? '<button class="btn line sm" data-fix="' + i + '">' + esc(c.fixLabel || t("fix")) + "</button>" : "") +
+    (!c.fix && c.open ? '<button class="btn line sm" data-op="' + c.open + '">' + esc(c.openLabel) + "</button>" : "") +
+    "</li>").join("");
+  document.querySelectorAll("[data-fix]").forEach((el) => {
+    el.onclick = () => { const c = list[+el.dataset.fix]; if (c.id === "net" && !confirm(t("confirmPrivate"))) return; run(c.fix); };
+  });
+  document.querySelectorAll("[data-op]").forEach((el) => { el.onclick = () => api("/api/open", { target: el.dataset.op }); });
+
+  // connection
+  const ips = [...(s.ips || [])].sort((a, b) => (b.primary ? 1 : 0) - (a.primary ? 1 : 0));
+  const user = s.msAccount && s.msEmail ? s.msEmail : s.user;
+  const withPort = (h) => (s.port === 3389 ? h : h + ":" + s.port);
+  let h = "";
+  if (!ips.length) h += '<div class="row"><div class="l"><small>' + t("address") + "</small>" + esc(t("noIp")) + "</div></div>";
+  ips.forEach((ip) => {
+    const a = withPort(ip.ip);
+    h += '<div class="row"><div class="l"><small>' + t("address") + " · " + esc(ip.iface) + (ip.primary && ips.length > 1 ? '<span class="tag">' + t("main") + "</span>" : "") +
+      "</small><code>" + esc(a) + '</code></div><button class="btn line sm" data-copy="' + esc(a) + '">' + t("copy") + "</button>" +
+      '<button class="btn line sm" data-rdp="' + esc(ip.ip) + '">' + t("rdpFile") + "</button></div>";
+  });
+  h += '<div class="row"><div class="l"><small>' + t("userName") + "</small><code>" + esc(user) + '</code></div><button class="btn line sm" data-copy="' + esc(user) + '">' + t("copy") + "</button></div>";
+  h += '<div class="row"><div class="l"><small>' + t("password") + "</small>" + t("passwordMsg") + "</div></div>";
+  h += '<div class="row"><div class="l"><small>' + t("pcName") + "</small><code>" + esc(s.computer) + "</code></div></div>";
+  if (s.msAccount) h += '<p class="note">' + t("msNote") + "</p>";
+  $("#conn").innerHTML = h;
+  document.querySelectorAll("[data-copy]").forEach((el) => {
+    el.onclick = async () => { try { await navigator.clipboard.writeText(el.dataset.copy); toast(t("copied")); } catch (e) { toast(String(e)); } };
+  });
+  document.querySelectorAll("[data-rdp]").forEach((el) => {
+    el.onclick = () => {
+      const q = new URLSearchParams({ t: TOKEN, host: el.dataset.rdp, port: s.port, user });
+      location.href = "/rdp?" + q.toString();
+    };
+  });
+  $("#macSteps").innerHTML = "<li>" + t("mac1") + "</li><li>" + t("mac2") + "</li><li>" + t("mac3") + "</li>";
+
+  if (document.activeElement !== $("#port")) $("#port").value = s.port;
+  $("#cfState").textContent = s.cloudflared ? t("cfOn", { s: s.cloudflared }) : t("cfOff");
+  const dis = !!s.homeEdition;
+  ["#portApply", "#portReset", "#off"].forEach((id) => ($(id).disabled = dis));
+}
+
+async function refresh() {
+  lastRefresh = Date.now();
+  $("#refresh").disabled = true;
+  try { S = await api("/api/status"); } catch (e) { S = { error: e.message }; }
+  $("#refresh").disabled = false;
+  render();
+}
+
+async function run(steps, port) {
+  $("#ov").classList.add("on");
+  try {
+    const r = await api("/api/action", { steps, port: port || 0 });
+    if (r.error) toast(r.error === "cancelled" ? t("cancelled") : r.error === "busy" ? t("busy") : r.error === "port" ? t("portBad") : t("failed") + r.error);
+    else {
+      const bad = (r.steps || []).filter((x) => !x.ok);
+      toast(bad.length ? t("failed") + bad.map((x) => (T[lang].stepNames[x.step] || x.step) + " — " + x.error).join("; ") : t("doneOk"));
+    }
+  } catch (e) { toast(t("failed") + e.message); }
+  $("#ov").classList.remove("on");
+  await refresh();
+}
+
+$("#refresh").onclick = refresh;
+$("#lang").onclick = () => { lang = lang === "sr" ? "en" : "sr"; try { localStorage.setItem("lang", lang); } catch (e) {} applyLang(); };
+$("#guide").onclick = () => api("/api/open", { target: lang === "sr" ? "guide-sr" : "guide-en" });
+document.querySelectorAll("[data-open]").forEach((el) => { el.onclick = () => api("/api/open", { target: el.dataset.open }); });
+function setPort(p) {
+  if (!(p === 3389 || (p >= 1024 && p <= 65535))) { toast(t("portBad")); return; }
+  if (S && S.sys && p === S.sys.port) return;
+  if (confirm(t("confirmPort", { p }))) run(["port"], p);
+}
+$("#portApply").onclick = () => setPort(parseInt($("#port").value, 10));
+$("#portReset").onclick = () => setPort(3389);
+$("#off").onclick = () => { if (confirm(t("confirmOff"))) run(["off"]); };
+
+// keep-alive for the helper process; tell it when the window closes
+setInterval(() => api("/api/ping").catch(() => {}), 20000);
+window.addEventListener("pagehide", () => {
+  try { fetch("/api/quit", { method: "POST", headers: { "X-Token": TOKEN }, keepalive: true }); } catch (e) {}
+});
+let lastRefresh = 0;
+document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - lastRefresh > 15000) refresh(); });
+
+applyLang();
+api("/api/ping").catch(() => {});
+refresh();
+</script>
+</body>
+</html>

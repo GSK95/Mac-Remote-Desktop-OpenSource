@@ -13,7 +13,8 @@
   var saved = null;
   try { saved = localStorage.getItem('lang'); } catch (e) {}
   var nav = (navigator.language || '').slice(0, 2);
-  var lang = saved || (['sr', 'hr', 'bs', 'me'].indexOf(nav) >= 0 ? 'sr' : 'en');
+  var qp = (location.search.match(/[?&]lang=(sr|en)\b/) || [])[1];
+  var lang = qp || saved || (['sr', 'hr', 'bs', 'me'].indexOf(nav) >= 0 ? 'sr' : 'en');
   set(lang);
   if (btn) btn.addEventListener('click', function () { set(document.documentElement.lang === 'sr' ? 'en' : 'sr'); });
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
